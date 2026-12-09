@@ -1,0 +1,72 @@
+services:
+  WordPress-bdd:
+    image: mariadb:11 #utilisation de mariadb comme base de données
+    restart: unless-stopped #ne s'arrête pas
+    environment: #information sur la bdd et ces users
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: user_wordpress
+      MARIADB_PASSWORD: mdp_wordpress
+      MARIADB_ROOT_PASSWORD: rootpass
+    volumes: #où sont stocker les information
+      - WordPress-bdd-data:/var/lib/mysql
+
+  WordPress:
+    image: wordpress:latest
+    restart: unless-stopped
+    depends_on:
+      - WordPress-bdd
+    ports:
+      - "8080:80"
+    environment:
+      WORDPRESS_DB_HOST: WordPress-bdd
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: user_wordpress
+      WORDPRESS_DB_PASSWORD: mdp_wordpress
+    volumes:
+      - WordPress-data:/var/www/html
+
+  zabbix-bdd:
+    image: mysql:8.0
+    restart: unless-stopped
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_bin
+    environment:
+     MYSQL_DATABASE: zabbix
+     MYSQL_USER: user_zabbix
+     MYSQL_PASSWORD: mdp_zabix
+     MYSQL_ROOT_PASSWORD: rootpass
+    volumes:
+     - zabbix-bdd-data:/var/lib/mysql
+
+  zabbix-server:
+    image: zabbix/zabbix-server-mysql:alpine-7.0-latest
+    restart: unless-stopped
+    depends_on:
+      - zabbix-bdd
+    ports:
+      - "10051:10051"
+    environment:
+      DB_SERVER_HOST: zabbix-bdd
+      MYSQL_DATABASE: zabbix
+      MYSQL_USER: user_zabbix
+      MYSQL_PASSWORD: mdp_zabbix
+      MYSQL_ROOT_PASSWORD: rootpass
+
+  zabbix-web:
+    image: zabbix/zabbix-web-nginx-mysql:alpine-7.0-latest
+    restart: unless-stopped
+    depends_on:
+    - zabbix-server
+    ports:
+    - "8081:8080"
+    environment:
+     ZBX_SERVER_HOST: zabbix-server
+     DB_SERVER_HOST: zabbix-bdd
+     MYSQL_DATABASE: zabbix
+     MYSQL_USER: user_zabbix
+     MYSQL_PASSWORD: mdp_zabbix
+     PHP_TZ: Europe/Paris
+
+volumes:
+  WordPress-bdd-data:
+  WordPress-data:
+  zabbix-bdd-data:
