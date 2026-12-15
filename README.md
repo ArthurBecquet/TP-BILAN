@@ -70,5 +70,7 @@ On génère ensuite une clé SSH, que l'on lie au GitHub. `ssh-keygen` crée la 
 
 Désormais, les deux outils sont accessibles depuis une page web : WordPress d'abord, puis Zabbix.
 
-![WordPress](images/15-wordpress.png)
-![Zabbix](images/16-zabbix.png)
+<img width="1312" height="1066" alt="image" src="https://github.com/user-attachments/assets/de2f9847-ab96-46e2-b666-1153a256cea1" />
+
+<img width="987" height="680" alt="image" src="https://github.com/user-attachments/assets/8e825800-afd1-45a7-a3f0-b24e79be6ec5" />
+
