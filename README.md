@@ -41,6 +41,14 @@ Cette commande vérifie le fichier : elle doit renvoyer la configuration et non 
 
 ![Vérification du fichier yml](images/06-compose-config.png)
 
+Enfin pour que les images choisie soient prisent en compte, il faut aller les récupérer avec la commande suivante (-d permet de les démarrer)
+
+<img width="172" height="15" alt="image" src="https://github.com/user-attachments/assets/f58ef2af-f58e-43b4-8848-e568f3fea991" />
+
+Si l'on souhaite vérifier la configuration, on peut utiliser docker ps
+
+<img width="1282" height="207" alt="image" src="https://github.com/user-attachments/assets/2c6f468a-72d6-4e5a-8b7e-929206d26b1b" />
+
 ## 3. Envoi du projet sur GitHub
 
 ### 3.1 Création du dépôt local
